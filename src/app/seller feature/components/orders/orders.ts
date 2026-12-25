@@ -80,7 +80,7 @@ statuses = ['Processing', 'Shipped', 'Delivered'];
         this.loadOrders();
       },
       error: () => {
-        this.error.set('Failed to load shop');
+        this.error.set(this.langService.currentLang() === 'ar' ? 'فشل تحميل بيانات المتجر' : 'Failed to load shop');
         this.isLoading.set(false);
       }
     });
@@ -96,7 +96,7 @@ statuses = ['Processing', 'Shipped', 'Delivered'];
         this.isLoading.set(false);
       },
       error: () => {
-        this.error.set('Failed to load orders');
+        this.error.set(this.langService.currentLang() === 'ar' ? 'فشل تحميل الطلبات' : 'Failed to load orders');
         this.isLoading.set(false);
       }
     });
@@ -131,6 +131,22 @@ statuses = ['Processing', 'Shipped', 'Delivered'];
     }
   }
  
+  translateStatusText(status: string): string {
+    const keyMap: Record<string, any> = {
+      'Pending': 'pending',
+      'Confirmed': 'confirmed',
+      'Processing': 'processing',
+      'Shipped': 'shipped',
+      'Delivered': 'delivered',
+      'Cancelled': 'cancelled',
+      'Refunded': 'refunded',
+      'Paid': 'paid',
+      'Failed': 'failed',
+    };
+    const key = keyMap[status];
+    return key ? this.langService.translate(key) : status;
+  }
+
   filteredOrders() {
     const status = this.selectedStatus();
     if (!status) return this.orders();
