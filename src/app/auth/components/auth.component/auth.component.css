@@ -76,6 +76,17 @@
   padding: 2rem;
 }
 
+@media (max-width: 640px) {
+  .form-panel {
+    padding: 1.25rem 1rem;
+    align-items: flex-start;
+  }
+
+  .google-role-actions {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (min-width: 1024px) {
   .form-panel {
     width: 58%;

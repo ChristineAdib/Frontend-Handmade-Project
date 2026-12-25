@@ -2,15 +2,20 @@
 
   <!-- Mobile Header Top Bar -->
   <div class="mobile-dashboard-header">
-    <button class="burger-btn" (click)="toggleMobileMenu()" aria-label="Toggle Menu">
-      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" style="width: 24px; height: 24px;">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
-      </svg>
-    </button>
-    <div class="mobile-logo-wrap">
-      <span class="logo-text">Handora</span>
-      <span class="logo-sub">Seller</span>
+    <div class="mobile-header-left">
+      <button class="burger-btn" (click)="toggleMobileMenu()" aria-label="Toggle Menu">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" style="width: 24px; height: 24px;">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+        </svg>
+      </button>
+      <div class="mobile-logo-wrap">
+        <span class="logo-text">Handora</span>
+        <span class="logo-sub">{{ langService.currentLang() === 'ar' ? 'حرفي' : 'Creator' }}</span>
+      </div>
     </div>
+    <button type="button" class="mobile-lang-btn" (click)="langService.toggleLanguage()">
+      {{ langService.currentLang() === 'en' ? 'العربية' : 'EN' }}
+    </button>
   </div>
 
   <!-- Sidebar Backdrop -->

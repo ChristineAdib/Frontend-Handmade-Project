@@ -37,7 +37,7 @@ export class HeroComponent implements OnInit, OnDestroy {
         titleLine2: this.langService.translate('heroCustomTitleL2'),
         subtitle: this.langService.translate('heroCustomSubtitle'),
         btnText: this.langService.translate('heroCustomBtn'),
-        btnRoute: '/custom-order',
+        btnRoute: '/shops',
         watermark: this.langService.translate('heroCustomWatermark'),
         image: '/images/custom.png',
         accent: '#8B5E3C',

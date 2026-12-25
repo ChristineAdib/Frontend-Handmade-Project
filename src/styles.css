@@ -16,6 +16,10 @@ html, body {
   padding: 0;
 }
 
+html[lang="ar"], html[lang="ar"] body {
+  font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif;
+}
+
 /* Prevent images from causing overflow */
 img, video, svg {
   max-width: 100%;
