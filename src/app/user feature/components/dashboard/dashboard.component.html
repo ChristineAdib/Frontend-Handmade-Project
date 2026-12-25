@@ -560,8 +560,8 @@
               <span class="material-symbols-outlined empty-icon-large text-warning">design_services</span>
               <h4>No Custom Designs Yet</h4>
               <p class="text-muted">Start creating a personalized amigurumi or crochet doll with our Custom Studio wizard!</p>
-              <button class="btn btn-primary btn-sm mt-3" routerLink="/custom-studio">
-                Open Custom Studio
+              <button class="btn btn-primary btn-sm mt-3" routerLink="/shops">
+                {{ langService.currentLang() === 'ar' ? 'تصفح الحرفيين وتواصل معهم' : 'Browse Artisans & Chat' }}
               </button>
             </div>
 

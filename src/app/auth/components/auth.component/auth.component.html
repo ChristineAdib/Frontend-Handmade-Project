@@ -27,4 +27,23 @@
     </div>
   </div>
 
+  @if (auth.showGoogleRoleModal()) {
+    <div class="google-role-overlay">
+      <div class="google-role-modal">
+        <h3>{{ langService.currentLang() === 'ar' ? 'اختر نوع حسابك' : 'Choose Your Account Type' }}</h3>
+        <p>{{ langService.currentLang() === 'ar' ? 'هل تسجل كعميل للتسوق أم كحرفي لعرض منتجاتك؟' : 'Are you joining as a Customer to shop or as a Creator to sell?' }}</p>
+        <div class="google-role-actions">
+          <button type="button" class="google-role-btn" (click)="selectGoogleRole('Buyer')">
+            <strong>{{ langService.currentLang() === 'ar' ? 'عميل (Customer)' : 'Customer' }}</strong>
+            <span>{{ langService.currentLang() === 'ar' ? 'تصفح واشتري منتجات يدوية' : 'Browse & buy handmade items' }}</span>
+          </button>
+          <button type="button" class="google-role-btn google-role-btn--creator" (click)="selectGoogleRole('Seller')">
+            <strong>{{ langService.currentLang() === 'ar' ? 'حرفي (Creator)' : 'Creator' }}</strong>
+            <span>{{ langService.currentLang() === 'ar' ? 'أنشئ متجرك واعرض منتجاتك' : 'Create your shop & sell crafts' }}</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+
 </div>

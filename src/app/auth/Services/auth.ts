@@ -1,5 +1,6 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
+import { Router } from '@angular/router';
 import { Observable, tap, Subject, interval, Subscription } from 'rxjs';
 import { switchMap, catchError } from 'rxjs/operators';
 import { of } from 'rxjs';
@@ -24,6 +25,7 @@ export class AuthService {
   private apiUrl = `${environment.apiUrl}/api/auth`;
 
   activeTab = signal<AuthTab>('login');
+  showGoogleRoleModal = signal<boolean>(false);
   otpEmail = signal<string>('');
   errorMsg = signal<string | null>(null);
   readonly authChange$ = new Subject<void>();
@@ -245,6 +247,35 @@ export class AuthService {
     return !!this.getToken();
   }
 
+  navigateAfterAuth(router: Router): void {
+    const user = this.getUser();
+    const roles = user?.roles || [];
+    if (roles.includes('Seller')) {
+      this.http.get(API_URLS.getMyShop, { withCredentials: true }).subscribe({
+        next: () => router.navigate(['/seller/overview']),
+        error: () => router.navigate(['/become-seller']),
+      });
+    } else {
+      router.navigate(['/home']);
+    }
+  }
+
+  handleGooglePostAuth(router: Router, fromRegister: boolean = false): void {
+    const user = this.getUser();
+    const roles = user?.roles || [];
+    if (roles.includes('Seller')) {
+      this.navigateAfterAuth(router);
+      return;
+    }
+    const key = user?.email ? `google_role_chosen_${user.email}` : '';
+    const alreadyChosen = key ? !!localStorage.getItem(key) : false;
+    if (fromRegister || !alreadyChosen) {
+      this.showGoogleRoleModal.set(true);
+    } else {
+      router.navigate(['/home']);
+    }
+  }
+
   logout() {
     this.stopBanPolling();
     this.inMemoryToken = null;
@@ -292,7 +323,7 @@ export class AuthService {
     return this.http.post<ApiResponse<any>>(`${this.apiUrl}/reset-password`, model, { withCredentials: true });
   }
 
-  register(model: RegisterRequest) {
+  register(model: RegisterRequest): Observable<ApiResponse<AuthResponse>> {
     const formData = new FormData();
     formData.append('name', model.name);
     formData.append('email', model.email);
@@ -302,8 +333,16 @@ export class AuthService {
     if (model.phoneNumber) formData.append('phoneNumber', model.phoneNumber);
     if (model.bio) formData.append('bio', model.bio);
     if (model.profileImage) formData.append('profileImage', model.profileImage);
-    return this.http.post(`${this.apiUrl}/register`, formData,
-      { withCredentials: true });
+    return this.http.post<ApiResponse<AuthResponse>>(`${this.apiUrl}/register`, formData,
+      { withCredentials: true }).pipe(
+        tap(res => {
+          if (res.success && res.data?.token) {
+            this.setSession(res.data);
+            this.startTokenTimer(res.data.tokenExpiry);
+            this.startBanPolling();
+          }
+        })
+      );
   }
 
   verifyOtp(model: any) {

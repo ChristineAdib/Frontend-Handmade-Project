@@ -41,7 +41,7 @@ export  const API_URLS = {
     deleteShop: (id: string) => `${base_domain}/api/Shops/${id}`,
 
     // Seller
-    getSellerProfile: (id: string) => `${base_domain}api/Sellers/${id}`,
+    getSellerProfile: (id: string) => `${base_domain}/api/Sellers/${id}`,
     getMySellerProfile: `${base_domain}/api/Sellers/MyProfile`,
     updateMyProfile: `${base_domain}/api/Sellers/me`,
     getMyProducts: (shopId: string, page: number, pageSize: number) => 
@@ -55,21 +55,21 @@ export  const API_URLS = {
     getShopFollowers: (shopId: string) => `${base_domain}/api/Follows/${shopId}/followers`,
 
     // Orders
-    createOrder: `${base_domain}api/orders`,
-    getOrderById: (id: string) => `${base_domain}api/orders/${id}`,
-    getMyOrders: `${base_domain}api/orders`,
-    updateOrderStatus: (id: string) => `${base_domain}api/orders/${id}/status`,
-    cancelOrder: (id: string) => `${base_domain}api/orders/${id}/cancel`,
+    createOrder: `${base_domain}/api/orders`,
+    getOrderById: (id: string) => `${base_domain}/api/orders/${id}`,
+    getMyOrders: `${base_domain}/api/orders`,
+    updateOrderStatus: (id: string) => `${base_domain}/api/orders/${id}/status`,
+    cancelOrder: (id: string) => `${base_domain}/api/orders/${id}/cancel`,
     getSellerOrders: (shopId: string, page: number) => 
   `${base_domain}/api/orders/seller/${shopId}?pageNumber=${page}&pageSize=10`,
 
     // Payments
-    createPaymentIntent: (orderId: string) => `${base_domain}api/payments/create-intent/${orderId}`,
-    paymentWebhook: `${base_domain}api/payments/webhook`,
+    createPaymentIntent: (orderId: string) => `${base_domain}/api/payments/create-intent/${orderId}`,
+    paymentWebhook: `${base_domain}/api/payments/webhook`,
 
     // Payouts
-    requestWithdrawal: `${base_domain}api/payouts/request`,
-    processPendingPayouts: `${base_domain}api/payouts/process-pending`,
+    requestWithdrawal: `${base_domain}/api/payouts/request`,
+    processPendingPayouts: `${base_domain}/api/payouts/process-pending`,
 
 
     //wishlist

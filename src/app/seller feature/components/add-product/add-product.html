@@ -46,33 +46,6 @@
           </div>
           <input #imgInput type="file" accept="image/*" multiple (change)="onImagesSelected($event)" hidden />
         </div>
-
-        <!-- Right: AI Assistant -->
-        <div class="images-right-ai">
-          <div class="ai-assistant-card">
-            <div class="ai-card-header">
-              <span class="ai-sparkle">✨</span>
-              <h4 class="ai-title">{{ langService.currentLang() === 'ar' ? 'مساعد الذكاء الاصطناعي' : 'AI Assistant' }}</h4>
-            </div>
-            <p class="ai-desc">
-              {{ langService.currentLang() === 'ar' ? 'تحليل صور منتجك والحصول على نصائح لتحسين قائمتك.' : 'Analyze your product images and get tips to improve your listing.' }}
-            </p>
-            
-            <button
-              type="button"
-              class="agent-btn"
-              [class.loading]="isAnalyzing()"
-              (click)="analyzeWithAgent()"
-              [disabled]="isAnalyzing() || !agentImageBase64()">
-              <span class="btn-icon">✨</span>
-              @if (isAnalyzing()) {
-                {{ langService.currentLang() === 'ar' ? 'جاري التحليل...' : 'Analyzing...' }}
-              } @else {
-                {{ langService.currentLang() === 'ar' ? 'تحليل بالذكاء الاصطناعي' : 'Analyze with AI' }}
-              }
-            </button>
-          </div>
-        </div>
       </div>
     </div>
 

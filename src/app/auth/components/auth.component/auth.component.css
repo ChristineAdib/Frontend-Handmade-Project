@@ -111,3 +111,75 @@
     transform: translateY(0);
   }
 }
+
+.google-role-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(44, 34, 30, 0.55);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  padding: 1rem;
+}
+
+.google-role-modal {
+  background: #FAF6EE;
+  border: 1px solid #DCD3C7;
+  border-radius: 16px;
+  padding: 1.75rem;
+  max-width: 440px;
+  width: 100%;
+  box-shadow: 0 20px 45px rgba(44, 34, 30, 0.25);
+  text-align: center;
+}
+
+.google-role-modal h3 {
+  font-family: 'Playfair Display', serif;
+  color: #2C221E;
+  font-size: 1.45rem;
+  margin: 0 0 0.5rem;
+}
+
+.google-role-modal p {
+  color: #85766C;
+  font-size: 0.92rem;
+  margin: 0 0 1.25rem;
+}
+
+.google-role-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.google-role-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  padding: 0.9rem 1rem;
+  background: #fff;
+  border: 1.5px solid #DCD3C7;
+  border-radius: 12px;
+  cursor: pointer;
+  text-align: start;
+  transition: border-color 0.2s, transform 0.15s;
+}
+
+.google-role-btn:hover {
+  border-color: #5A463B;
+  transform: translateY(-1px);
+}
+
+.google-role-btn strong {
+  color: #2C221E;
+  font-size: 0.95rem;
+}
+
+.google-role-btn span {
+  color: #85766C;
+  font-size: 0.76rem;
+  line-height: 1.3;
+}

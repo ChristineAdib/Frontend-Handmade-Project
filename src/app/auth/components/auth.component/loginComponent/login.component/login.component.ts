@@ -60,7 +60,7 @@ ngOnInit() {
           } else {
             localStorage.removeItem('remembered_email');
           }
-          this.router.navigate(['/']);
+          this.auth.navigateAfterAuth(this.router);
         }
         else {
           const msg = this.auth.extractError(res, 'Login failed.');
@@ -104,7 +104,7 @@ ngOnInit() {
       next: res => {
         this.isLoading.set(false);
         if (res.success) {
-          this.router.navigate(['/']);
+          this.auth.handleGooglePostAuth(this.router, false);
         } else {
           const msg = this.auth.extractError(res, 'Google authentication failed.');
           this.auth.errorMsg.set(this.getLocalizedError(msg));

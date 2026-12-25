@@ -54,7 +54,7 @@ export class OtpComponent implements OnDestroy {
         if (res && res.success && res.data && res.data.authData) {
           this.auth.updateSession(res.data.authData);
         }
-        this.router.navigate(['/']);
+        this.auth.navigateAfterAuth(this.router);
       },
       error: err => {
         this.isLoading.set(false);

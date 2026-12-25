@@ -10,7 +10,6 @@ import { AddProduct } from './seller feature/components/add-product/add-product'
 import { Orders } from './seller feature/components/orders/orders';
 import { Followers } from './seller feature/components/followers/followers';
 import { Earnings } from './seller feature/components/earnings/earnings';
-import { CustomRequests } from './seller feature/components/custom-requests/custom-requests';
 import { Settings } from './seller feature/components/settings/settings';
 import { MyProfile } from './seller feature/components/my-profile/my-profile';
 import { roleGuard } from './auth/guards/roleGard';
@@ -73,9 +72,7 @@ export const routes: Routes = [
   // Chat
   { path: 'chat', loadComponent: () => import('./Chat/components/chat.component').then(c => c.ChatComponent), canActivate: [authGuard] },
   { path: 'chat/:shopId', loadComponent: () => import('./Chat/components/chat.component').then(c => c.ChatComponent), canActivate: [authGuard] },
-  { path: 'gift-assistant', loadComponent: () => import('./Chat/components/gift-chat/gift-chat.component').then(c => c.GiftChatComponent), canActivate: [authGuard] },
   { path: 'become-seller', loadComponent: () => import('./shop feature/components/become-seller/become-seller.component').then(c => c.BecomeSellerComponent), canActivate: [authGuard] },
-  { path: 'custom-studio', loadChildren: () => import('./custom-studio/custom-studio.routes').then(m => m.CUSTOM_STUDIO_ROUTES), canActivate: [authGuard] },
 
   
   // Seller Dashboard with nested routes
@@ -83,6 +80,8 @@ export const routes: Routes = [
   {
     path: 'seller',
     component: SellerDashboard,
+    canActivate: [authGuard, roleGuard],
+    data: { roles: ['Seller'] },
     children: [
       { path: '', redirectTo: 'overview', pathMatch: 'full' },
       { path: 'overview', component: Overview },
@@ -91,7 +90,8 @@ export const routes: Routes = [
       { path: 'orders', component: Orders },
       { path: 'followers', component: Followers },
       { path: 'earnings', component: Earnings },
-      { path: 'custom-requests', component: CustomRequests },
+      { path: 'chat', loadComponent: () => import('./Chat/components/chat.component').then(c => c.ChatComponent) },
+      { path: 'chat/:shopId', loadComponent: () => import('./Chat/components/chat.component').then(c => c.ChatComponent) },
       { path: 'settings', component: Settings },
       { path: 'profile', component: MyProfile },
     ]

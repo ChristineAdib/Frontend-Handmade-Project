@@ -62,15 +62,18 @@ export class RegisterComponent implements AfterViewInit {
     const email = this.registerForm.value.email;
 
     this.auth.register(v as any).subscribe({
-      next: () => {
+      next: res => {
         this.isLoading.set(false);
         if (remember && email) {
           localStorage.setItem('remembered_email', email);
         } else {
           localStorage.removeItem('remembered_email');
         }
-        this.auth.otpEmail.set(v.email!);
-        this.auth.activeTab.set('otp');
+        if (res.success && res.data?.token) {
+          this.auth.navigateAfterAuth(this.router);
+        } else {
+          this.auth.activeTab.set('login');
+        }
       },
       error: err => {
         this.isLoading.set(false);
@@ -139,7 +142,7 @@ export class RegisterComponent implements AfterViewInit {
       next: res => {
         this.isLoading.set(false);
         if (res.success) {
-          this.router.navigate(['/']);
+          this.auth.handleGooglePostAuth(this.router, true);
         } else {
           this.auth.errorMsg.set(this.auth.extractError(res, 'Google authentication failed.'));
         }
