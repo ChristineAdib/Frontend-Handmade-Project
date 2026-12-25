@@ -477,6 +477,8 @@
 
 .cbn-item.active {
   color: #705342;
+  background: #F4ECE3;
+  border-radius: 10px;
 }
 
 .cbn-icon-wrap {

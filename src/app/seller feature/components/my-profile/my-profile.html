@@ -28,7 +28,7 @@
           </div>
         } @else {
           <div class="image-placeholder" (click)="imgInput.click()">
-            <span class="upload-icon">👤</span>
+            <span class="upload-icon"><span class="material-symbols-outlined">person</span></span>
             <span>{{ langService.currentLang() === 'ar' ? 'اضغط لرفع الصورة' : 'Click to upload photo' }}</span>
             <small>JPG, PNG — {{ langService.currentLang() === 'ar' ? 'الحد الأقصى 5 ميجابايت' : 'max 5MB' }}</small>
           </div>
@@ -72,10 +72,10 @@
       </div>
 
       @if (successMsg()) {
-        <div class="success-msg">✅ {{ successMsg() }}</div>
+        <div class="success-msg"><span class="material-symbols-outlined">check_circle</span> {{ successMsg() }}</div>
       }
       @if (errorMsg()) {
-        <div class="error-msg">⚠️ {{ errorMsg() }}</div>
+        <div class="error-msg"><span class="material-symbols-outlined">error_outline</span> {{ errorMsg() }}</div>
       }
 
       <div class="form-actions">

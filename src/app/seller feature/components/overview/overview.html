@@ -11,7 +11,7 @@
   <!-- Error -->
   @if (error()) {
   <div class="error-state">
-    <span class="error-icon">⚠️</span>
+    <span class="material-symbols-outlined error-icon">error_outline</span>
     <p>{{ error() }}</p>
   </div>
   }
@@ -47,7 +47,7 @@
   <!-- Stats Cards -->
   <div class="stats-grid">
     <div class="stat-card">
-      <div class="stat-icon sales-icon">💰</div>
+      <div class="stat-icon sales-icon"><span class="material-symbols-outlined">payments</span></div>
       <div class="stat-info">
         <span class="stat-label">{{ langService.currentLang() === 'ar' ? 'إجمالي المبيعات' : 'Total Sales' }}</span>
         <span class="stat-value">{{ stats()?.totalSales ?? 0 }}</span>
@@ -55,7 +55,7 @@
     </div>
 
     <div class="stat-card">
-      <div class="stat-icon products-icon">📦</div>
+      <div class="stat-icon products-icon"><span class="material-symbols-outlined">inventory_2</span></div>
       <div class="stat-info">
         <span class="stat-label">{{ langService.currentLang() === 'ar' ? 'إجمالي المنتجات' : 'Total Products' }}</span>
         <span class="stat-value">{{ stats()?.productCount ?? 0 }}</span>
@@ -63,7 +63,7 @@
     </div>
 
     <div class="stat-card">
-      <div class="stat-icon active-icon">✅</div>
+      <div class="stat-icon active-icon"><span class="material-symbols-outlined">verified</span></div>
       <div class="stat-info">
         <span class="stat-label">{{ langService.currentLang() === 'ar' ? 'المنتجات النشطة' : 'Active Products' }}</span>
         <span class="stat-value">{{ stats()?.activeProductCount ?? 0 }}</span>
@@ -71,12 +71,32 @@
     </div>
 
     <div class="stat-card">
-      <div class="stat-icon rating-icon">⭐</div>
+      <div class="stat-icon rating-icon"><span class="material-symbols-outlined">star</span></div>
       <div class="stat-info">
         <span class="stat-label">{{ langService.translate('rating') }}</span>
         <span class="stat-value">{{ stats()?.rating | number:'1.1-1' }}</span>
       </div>
     </div>
+  </div>
+
+  <!-- Quick Actions -->
+  <div class="quick-actions-grid">
+    <a routerLink="/seller/products" class="quick-action-card">
+      <span class="qa-icon"><span class="material-symbols-outlined">add_business</span></span>
+      <span class="qa-label">{{ langService.currentLang() === 'ar' ? 'إدارة المنتجات' : 'Manage Listings' }}</span>
+    </a>
+    <a routerLink="/seller/orders" class="quick-action-card">
+      <span class="qa-icon"><span class="material-symbols-outlined">local_shipping</span></span>
+      <span class="qa-label">{{ langService.currentLang() === 'ar' ? 'الطلبات الواردة' : 'Incoming Orders' }}</span>
+    </a>
+    <a routerLink="/seller/chat" class="quick-action-card">
+      <span class="qa-icon"><span class="material-symbols-outlined">forum</span></span>
+      <span class="qa-label">{{ langService.currentLang() === 'ar' ? 'محادثات العملاء' : 'Customer Chat' }}</span>
+    </a>
+    <a routerLink="/seller/settings" class="quick-action-card">
+      <span class="qa-icon"><span class="material-symbols-outlined">palette</span></span>
+      <span class="qa-label">{{ langService.currentLang() === 'ar' ? 'تخصيص المتجر' : 'Shop Branding' }}</span>
+    </a>
   </div>
 
   <!-- Description -->

@@ -21,13 +21,13 @@
   }
 
   @if (error()) {
-    <div class="error-state">⚠️ {{ error() }}</div>
+    <div class="error-state"><span class="material-symbols-outlined">error_outline</span> {{ error() }}</div>
   }
 
   @if (!isLoading() && !error()) {
     @if (followers().length === 0) {
       <div class="empty-state">
-        <span class="empty-icon">👥</span>
+        <span class="empty-icon"><span class="material-symbols-outlined">group</span></span>
         <h3>{{ langService.currentLang() === 'ar' ? 'لا يوجد متابعون بعد' : 'No followers yet' }}</h3>
         <p>{{ langService.currentLang() === 'ar' ? 'شارك متجرك لجذب المتابعين!' : 'Share your shop to attract followers!' }}</p>
       </div>

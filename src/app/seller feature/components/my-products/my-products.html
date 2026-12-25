@@ -30,13 +30,13 @@
     }
 
     @if (error()) {
-      <div class="error-state">⚠️ {{ error() }}</div>
+      <div class="error-state"><span class="material-symbols-outlined">error_outline</span> {{ error() }}</div>
     }
 
     @if (!isLoading() && !error()) {
       @if (products().length === 0) {
         <div class="empty-state">
-          <span class="empty-icon">📦</span>
+          <span class="empty-icon"><span class="material-symbols-outlined">inventory_2</span></span>
           <h3>{{ langService.currentLang() === 'ar' ? 'لا توجد منتجات بعد' : 'No products yet' }}</h3>
           <p>{{ langService.currentLang() === 'ar' ? 'أضف منتجك الأول لبدء البيع!' : 'Add your first product to start selling!' }}</p>
           <button class="add-first-btn" (click)="addNewProduct()">+ {{ langService.translate('addProduct') }}</button>
@@ -49,7 +49,7 @@
                 @if (product.mainImageUrl) {
                   <img [src]="product.mainImageUrl" [alt]="langService.currentLang() === 'ar' ? (product.titleAr || product.titleEn) : product.titleEn" class="product-img" />
                 } @else {
-                  <div class="product-img-ph">🧵</div>
+                  <div class="product-img-ph"><span class="material-symbols-outlined">handyman</span></div>
                 }
                 @if (product.discountPrice) {
                   <span class="sale-badge">{{ langService.translate('sale') }}</span>

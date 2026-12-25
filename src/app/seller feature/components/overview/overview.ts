@@ -1,5 +1,6 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';
 import { ShopService } from '../../../shop feature/services/shop-service';
 import { IShop } from '../../../shop feature/models/ishop';
 import { IShopStats } from '../../../shop feature/models/ishop-stats';
@@ -8,7 +9,7 @@ import { LanguageService } from '../../../core/services/language.service';
 @Component({
   selector: 'app-overview',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, RouterModule],
   templateUrl: './overview.html',
   styleUrl: './overview.css',
 })

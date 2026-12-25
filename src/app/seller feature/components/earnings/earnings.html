@@ -20,7 +20,7 @@
     </div>
   } @else if (error()) {
     <div class="state-container error-state">
-      <div class="error-icon">⚠️</div>
+      <div class="error-icon"><span class="material-symbols-outlined">error_outline</span></div>
       <p>{{ error() }}</p>
       <button class="retry-btn" (click)="loadWallet()">
         {{ langService.currentLang() === 'ar' ? 'إعادة المحاولة' : 'Retry' }}
@@ -33,7 +33,7 @@
       <div class="payout-method-card" [class.configured]="isBankAccountConfigured()" [class.not-configured]="!isBankAccountConfigured()">
         <div class="payout-method-header">
           <div class="payout-icon-wrapper">
-            <span class="payout-icon">🏦</span>
+            <span class="payout-icon"><span class="material-symbols-outlined">account_balance</span></span>
           </div>
           <div class="payout-title-area">
             <h3 class="payout-title">
@@ -88,7 +88,7 @@
       <!-- Available Balance Card -->
       <div class="stat-card available-card">
         <div class="card-icon-wrapper">
-          <span class="card-icon">💸</span>
+          <span class="card-icon"><span class="material-symbols-outlined">account_balance_wallet</span></span>
         </div>
         <div class="card-content">
           <span class="card-label">
@@ -114,7 +114,7 @@
       <!-- Pending Balance Card -->
       <div class="stat-card pending-card">
         <div class="card-icon-wrapper">
-          <span class="card-icon">🔒</span>
+          <span class="card-icon"><span class="material-symbols-outlined">lock</span></span>
         </div>
         <div class="card-content">
           <span class="card-label">
@@ -130,7 +130,7 @@
       <!-- Total Earnings Card -->
       <div class="stat-card total-card">
         <div class="card-icon-wrapper">
-          <span class="card-icon">📈</span>
+          <span class="card-icon"><span class="material-symbols-outlined">trending_up</span></span>
         </div>
         <div class="card-content">
           <span class="card-label">
@@ -205,7 +205,7 @@
           </table>
         } @else {
           <div class="empty-state">
-            <span class="empty-icon">📁</span>
+            <span class="empty-icon"><span class="material-symbols-outlined">folder_open</span></span>
             <p>{{ langService.currentLang() === 'ar' ? 'لا توجد أي معاملات مالية مسجلة بعد.' : 'No financial transactions recorded yet.' }}</p>
           </div>
         }
