@@ -3,6 +3,7 @@ import { RouterModule } from '@angular/router';
 import { LanguageService } from '../../../core/services/language.service';
 import { AuthService } from '../../../auth/Services/auth';
 import { SellerAnalyticsService } from '../../services/seller-analytics.service';
+import { ChatService } from '../../../Chat/Services/chat.service';
 import { CommonModule } from '@angular/common';
 
 @Component({
@@ -16,6 +17,7 @@ export class SellerDashboard implements OnInit {
   protected readonly langService = inject(LanguageService);
   private readonly authService = inject(AuthService);
   private readonly analyticsService = inject(SellerAnalyticsService);
+  protected readonly chatService = inject(ChatService);
 
   userName = signal<string>('Sarah Ahmed');
   shopLogo = signal<string | null>(null);
@@ -27,6 +29,8 @@ export class SellerDashboard implements OnInit {
     if (user) {
       this.userName.set(user.name);
     }
+    this.chatService.loadConversations();
+    this.chatService.initializeRealTime();
     this.analyticsService.getSummary('last30days').subscribe({
       next: res => {
         if (res) {

@@ -13,9 +13,19 @@
         <span class="logo-sub">{{ langService.currentLang() === 'ar' ? 'حرفي' : 'Creator' }}</span>
       </div>
     </div>
-    <button type="button" class="mobile-lang-btn" (click)="langService.toggleLanguage()">
-      {{ langService.currentLang() === 'en' ? 'العربية' : 'EN' }}
-    </button>
+    <div class="mobile-header-actions">
+      <a routerLink="chat" class="mobile-chat-btn" [title]="langService.translate('chat') || 'Messages'">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width: 21px; height: 21px;">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 0 1-2.555-.337A5.972 5.972 0 0 1 5.41 20.97a5.969 5.969 0 0 1-.474-.065 4.48 4.48 0 0 0 .978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25Z" />
+        </svg>
+        @if (chatService.totalUnread() > 0) {
+          <span class="chat-unread-badge">{{ chatService.totalUnread() }}</span>
+        }
+      </a>
+      <button type="button" class="mobile-lang-btn" (click)="langService.toggleLanguage()">
+        {{ langService.currentLang() === 'en' ? 'العربية' : 'EN' }}
+      </button>
+    </div>
   </div>
 
   <!-- Sidebar Backdrop -->
@@ -56,7 +66,10 @@
         <span class="nav-icon">
           <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 0 1-2.555-.337A5.972 5.972 0 0 1 5.41 20.97a5.969 5.969 0 0 1-.474-.065 4.48 4.48 0 0 0 .978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25Z" /></svg>
         </span>
-        <span>{{ langService.translate('chat') || 'Messages' }}</span>
+        <span style="flex: 1;">{{ langService.translate('chat') || 'Messages' }}</span>
+        @if (chatService.totalUnread() > 0) {
+          <span class="sidebar-unread-badge">{{ chatService.totalUnread() }}</span>
+        }
       </a>
       
       <a routerLink="followers" routerLinkActive="active" (click)="isMobileMenuOpen.set(false)" class="nav-item">
