@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import { AuthComponent } from './auth/components/auth.component/auth.component';
 import { authGuard } from './auth/guards/authGard';
+import { customerOnlyGuard } from './auth/guards/customerOnlyGuard';
 import { HomeComponent } from './home/home/home';
 import { WishlistPageComponent } from './wishlist feature/components/wishlist-page/wishlist-page';
 import { SellerDashboard } from './seller feature/components/seller-dashboard/seller-dashboard';
@@ -31,9 +32,9 @@ export const routes: Routes = [
   { path: '', redirectTo: 'home', pathMatch: 'full' },
   
   // Navbar / General pages
-  { path: 'home', component: HomeComponent },
-  { path: 'about', component: About },
-  { path: 'contact', component: Contact },
+  { path: 'home', component: HomeComponent, canActivate: [customerOnlyGuard] },
+  { path: 'about', component: About, canActivate: [customerOnlyGuard] },
+  { path: 'contact', component: Contact, canActivate: [customerOnlyGuard] },
 
   { path: 'login', component: AuthComponent },
   { path: 'login-api', component: AuthComponent }, // Navbar login link fallback
@@ -49,29 +50,29 @@ export const routes: Routes = [
   },
 
   // { path: 'wishlist', component: WishlistPageComponent , canActivate: [authGuard] },
-  { path: 'dashboard', loadComponent: () => import('./user feature/components/dashboard/dashboard.component').then(c => c.DashboardComponent), canActivate: [authGuard, roleGuard], data: { roles: ['Buyer', 'Seller'] } },
-  { path: 'profile/edit', loadComponent: () => import('./user feature/components/edit-profile/edit-profile.component').then(c => c.EditProfileComponent), canActivate: [authGuard, roleGuard], data: { roles: ['Buyer', 'Seller'] } },
+  { path: 'dashboard', loadComponent: () => import('./user feature/components/dashboard/dashboard.component').then(c => c.DashboardComponent), canActivate: [authGuard, customerOnlyGuard, roleGuard], data: { roles: ['Buyer', 'Seller'] } },
+  { path: 'profile/edit', loadComponent: () => import('./user feature/components/edit-profile/edit-profile.component').then(c => c.EditProfileComponent), canActivate: [authGuard, customerOnlyGuard, roleGuard], data: { roles: ['Buyer', 'Seller'] } },
 
   // Products
-  { path: 'products', component: Products },
-  { path: 'products/:id', component: ProductDetail },
-  { path: 'products-api', component: ProductApi },
-  { path: 'search-products', component: SearchProducts },
-  { path: 'wishlist', component: WishlistPageComponent, canActivate: [authGuard] },
+  { path: 'products', component: Products, canActivate: [customerOnlyGuard] },
+  { path: 'products/:id', component: ProductDetail, canActivate: [customerOnlyGuard] },
+  { path: 'products-api', component: ProductApi, canActivate: [customerOnlyGuard] },
+  { path: 'search-products', component: SearchProducts, canActivate: [customerOnlyGuard] },
+  { path: 'wishlist', component: WishlistPageComponent, canActivate: [authGuard, customerOnlyGuard] },
 
   // Orders & Cart
-  { path: 'orders', loadComponent: () => import('./orders/components/order-list/order-list.component').then(c => c.OrderListComponent), canActivate: [authGuard] },
-  { path: 'orders/:id', loadComponent: () => import('./orders/components/order-detail/order-detail.component').then(c => c.OrderDetailComponent), canActivate: [authGuard] },
-  { path: 'checkout', loadComponent: () => import('./orders/components/checkout/checkout.component').then(c => c.CheckoutComponent), canActivate: [authGuard] },
-  { path: 'cart', loadComponent: () => import('./orders/components/cart-page/cart-page.component').then(c => c.CartPageComponent), canActivate: [authGuard] },
+  { path: 'orders', loadComponent: () => import('./orders/components/order-list/order-list.component').then(c => c.OrderListComponent), canActivate: [authGuard, customerOnlyGuard] },
+  { path: 'orders/:id', loadComponent: () => import('./orders/components/order-detail/order-detail.component').then(c => c.OrderDetailComponent), canActivate: [authGuard, customerOnlyGuard] },
+  { path: 'checkout', loadComponent: () => import('./orders/components/checkout/checkout.component').then(c => c.CheckoutComponent), canActivate: [authGuard, customerOnlyGuard] },
+  { path: 'cart', loadComponent: () => import('./orders/components/cart-page/cart-page.component').then(c => c.CartPageComponent), canActivate: [authGuard, customerOnlyGuard] },
 
   // Payments
-  { path: 'payment/callback', loadComponent: () => import('./payments/components/payment-callback/payment-callback.component').then(c => c.PaymentCallbackComponent) },
-  { path: 'payment/:orderId', loadComponent: () => import('./payments/components/payment-page/payment-page.component').then(c => c.PaymentPageComponent), canActivate: [authGuard] },
+  { path: 'payment/callback', loadComponent: () => import('./payments/components/payment-callback/payment-callback.component').then(c => c.PaymentCallbackComponent), canActivate: [customerOnlyGuard] },
+  { path: 'payment/:orderId', loadComponent: () => import('./payments/components/payment-page/payment-page.component').then(c => c.PaymentPageComponent), canActivate: [authGuard, customerOnlyGuard] },
 
   // Chat
-  { path: 'chat', loadComponent: () => import('./Chat/components/chat.component').then(c => c.ChatComponent), canActivate: [authGuard] },
-  { path: 'chat/:shopId', loadComponent: () => import('./Chat/components/chat.component').then(c => c.ChatComponent), canActivate: [authGuard] },
+  { path: 'chat', loadComponent: () => import('./Chat/components/chat.component').then(c => c.ChatComponent), canActivate: [authGuard, customerOnlyGuard] },
+  { path: 'chat/:shopId', loadComponent: () => import('./Chat/components/chat.component').then(c => c.ChatComponent), canActivate: [authGuard, customerOnlyGuard] },
   { path: 'become-seller', loadComponent: () => import('./shop feature/components/become-seller/become-seller.component').then(c => c.BecomeSellerComponent), canActivate: [authGuard] },
 
   
@@ -117,10 +118,10 @@ export const routes: Routes = [
   },
 
   // Public shop list
-  { path: 'shops', loadComponent: () => import('./shop feature/components/shop-list/shop-list').then(c => c.ShopListComponent) },
+  { path: 'shops', loadComponent: () => import('./shop feature/components/shop-list/shop-list').then(c => c.ShopListComponent), canActivate: [customerOnlyGuard] },
 
   // Public shop page
-  { path: 'shop/:id', loadComponent: () => import('./shop feature/components/shop-public/shop-public').then(c => c.ShopPublic) },
+  { path: 'shop/:id', loadComponent: () => import('./shop feature/components/shop-public/shop-public').then(c => c.ShopPublic), canActivate: [customerOnlyGuard] },
 
   // Wildcard fallback
   { path: '**', component: NotFound }

@@ -429,7 +429,76 @@
     margin-left: 0 !important;
     margin-right: 0 !important;
     padding-top: 5rem !important;
+    padding-bottom: 5.5rem !important;
   }
+
+  .creator-bottom-nav {
+    display: flex;
+  }
+}
+
+.creator-bottom-nav {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 64px;
+  background: #ffffff;
+  border-top: 1px solid rgba(61, 43, 31, 0.1);
+  box-shadow: 0 -4px 18px rgba(61, 43, 31, 0.06);
+  z-index: 103;
+  align-items: center;
+  justify-content: space-around;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.cbn-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  color: #85766C;
+  text-decoration: none;
+  background: transparent;
+  border: none;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 6px 2px;
+  cursor: pointer;
+}
+
+.cbn-item svg {
+  width: 21px;
+  height: 21px;
+}
+
+.cbn-item.active {
+  color: #705342;
+}
+
+.cbn-icon-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.cbn-badge {
+  position: absolute;
+  top: -5px;
+  right: -8px;
+  background: #b7094c;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 @media (max-width: 640px) {
