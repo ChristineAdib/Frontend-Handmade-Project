@@ -44,7 +44,7 @@ export class RegisterComponent implements AfterViewInit {
       Validators.minLength(8),
       Validators.pattern(/^(?=.*[a-zA-Z])(?=.*[0-9])/)
     ]], confirmPassword: ['', Validators.required],
-    role: ['Buyer', Validators.required],
+    role: [environment.appMode === 'creator' ? 'Seller' : 'Buyer', Validators.required],
     rememberMe: [false]
   }, { validators: this.passwordMatchValidator });
 

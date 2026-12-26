@@ -248,32 +248,24 @@ export class AuthService {
   }
 
   navigateAfterAuth(router: Router): void {
-    const user = this.getUser();
-    const roles = user?.roles || [];
-    if (roles.includes('Seller')) {
-      this.http.get(API_URLS.getMyShop, { withCredentials: true }).subscribe({
-        next: () => router.navigate(['/seller/overview']),
-        error: () => router.navigate(['/become-seller']),
-      });
-    } else {
-      router.navigate(['/home']);
-    }
-  }
-
-  handleGooglePostAuth(router: Router, fromRegister: boolean = false): void {
-    const user = this.getUser();
-    const roles = user?.roles || [];
-    if (roles.includes('Seller')) {
-      this.navigateAfterAuth(router);
+    if (environment.appMode === 'creator') {
+      const roles = this.getUser()?.roles || [];
+      if (roles.includes('Seller')) {
+        this.http.get(API_URLS.getMyShop, { withCredentials: true }).subscribe({
+          next: () => router.navigate(['/seller/overview']),
+          error: () => router.navigate(['/become-seller']),
+        });
+      } else {
+        router.navigate(['/become-seller']);
+      }
       return;
     }
-    const key = user?.email ? `google_role_chosen_${user.email}` : '';
-    const alreadyChosen = key ? !!localStorage.getItem(key) : false;
-    if (fromRegister || !alreadyChosen) {
-      this.showGoogleRoleModal.set(true);
-    } else {
-      router.navigate(['/home']);
-    }
+
+    router.navigate(['/home']);
+  }
+
+  handleGooglePostAuth(router: Router, _fromRegister: boolean = false): void {
+    this.navigateAfterAuth(router);
   }
 
   logout() {

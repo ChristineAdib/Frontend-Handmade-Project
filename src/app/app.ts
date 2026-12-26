@@ -3,6 +3,7 @@ import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { filter } from 'rxjs';
 import { Header } from "./shared/header/header";
 import { AuthService } from './auth/Services/auth';
+import { environment } from '../environments/environment';
 
 @Component({
   selector: 'app-root',
@@ -14,7 +15,7 @@ export class App {
   private readonly router = inject(Router);
   private readonly authService = inject(AuthService);
   protected readonly title = signal('handmade');
-  protected readonly showCustomerHeader = signal<boolean>(true);
+  protected readonly showCustomerHeader = signal<boolean>(environment.appMode !== 'creator');
 
   constructor() {
     this.updateHeaderVisibility(this.router.url);
@@ -25,8 +26,11 @@ export class App {
   }
 
   private updateHeaderVisibility(url: string): void {
-    const isSeller = this.authService.isLoggedIn() && (this.authService.getUser()?.roles?.includes('Seller') ?? false);
+    if (environment.appMode === 'creator') {
+      this.showCustomerHeader.set(false);
+      return;
+    }
     const isCreatorRoute = url.startsWith('/seller') || url.startsWith('/become-seller');
-    this.showCustomerHeader.set(!isCreatorRoute && !isSeller);
+    this.showCustomerHeader.set(!isCreatorRoute);
   }
 }

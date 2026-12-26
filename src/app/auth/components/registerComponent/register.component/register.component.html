@@ -4,29 +4,6 @@
   </div>
 
   <form [formGroup]="registerForm" (ngSubmit)="onRegister()" class="form-fields-stack">
-    <!-- Account Type (Customer vs Creator) -->
-    <div class="exact-input-group">
-      <label>{{ langService.currentLang() === 'ar' ? 'نوع الحساب' : 'Account Type' }}</label>
-      <div class="role-selector-grid">
-        <button
-          type="button"
-          class="role-card-btn"
-          [class.active]="registerForm.get('role')?.value === 'Buyer'"
-          (click)="registerForm.patchValue({ role: 'Buyer' })">
-          <span class="role-title">{{ langService.currentLang() === 'ar' ? 'عميل (مشتري)' : 'Customer' }}</span>
-          <span class="role-desc">{{ langService.currentLang() === 'ar' ? 'تصفح واشتري منتجات يدوية' : 'Browse & buy handmade items' }}</span>
-        </button>
-        <button
-          type="button"
-          class="role-card-btn"
-          [class.active]="registerForm.get('role')?.value === 'Seller'"
-          (click)="registerForm.patchValue({ role: 'Seller' })">
-          <span class="role-title">{{ langService.currentLang() === 'ar' ? 'حرفي (كرياتور)' : 'Creator' }}</span>
-          <span class="role-desc">{{ langService.currentLang() === 'ar' ? 'اعرض وبع منتجاتك اليدوية' : 'Sell your handmade crafts' }}</span>
-        </button>
-      </div>
-    </div>
-
     <!-- Name -->
     <div class="exact-input-group">
       <label>{{ langService.translate('nameLabel') }}</label>
