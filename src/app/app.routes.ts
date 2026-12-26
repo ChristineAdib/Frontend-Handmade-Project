@@ -12,6 +12,7 @@ import { Followers } from './seller feature/components/followers/followers';
 import { Earnings } from './seller feature/components/earnings/earnings';
 import { Settings } from './seller feature/components/settings/settings';
 import { MyProfile } from './seller feature/components/my-profile/my-profile';
+import { CreatorWelcome } from './seller feature/components/creator-welcome/creator-welcome';
 import { roleGuard } from './auth/guards/roleGard';
 import { Header } from './shared/header/header';
 import { environment } from '../environments/environment';
@@ -28,7 +29,8 @@ import { ProductApi } from './products feature/components/product-api/product-ap
 import { SearchProducts } from './products feature/components/search-products/search-products';
 
 const creatorRoutes: Routes = [
-  { path: '', redirectTo: 'seller/overview', pathMatch: 'full' },
+  { path: '', component: CreatorWelcome },
+  { path: 'welcome', component: CreatorWelcome },
   { path: 'login', component: AuthComponent },
   { path: 'login-api', component: AuthComponent },
   { path: 'register', component: AuthComponent },
@@ -54,7 +56,7 @@ const creatorRoutes: Routes = [
       { path: 'profile', component: MyProfile },
     ]
   },
-  { path: '**', redirectTo: 'seller/overview' }
+  { path: '**', redirectTo: '' }
 ];
 
 const customerRoutes: Routes = [

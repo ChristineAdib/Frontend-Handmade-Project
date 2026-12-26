@@ -1,0 +1,93 @@
+<div class="welcome-page" [dir]="langService.currentLang() === 'ar' ? 'rtl' : 'ltr'">
+  <!-- Top Bar -->
+  <header class="welcome-header">
+    <div class="brand">
+      <span class="brand-name">Handora</span>
+      <span class="brand-badge">{{ langService.currentLang() === 'ar' ? 'بوابة الحرفيين' : 'Creator Studio' }}</span>
+    </div>
+    <button type="button" class="lang-toggle-btn" (click)="langService.toggleLanguage()">
+      {{ langService.currentLang() === 'en' ? 'العربية' : 'EN' }}
+    </button>
+  </header>
+
+  <!-- Hero Section -->
+  <main class="welcome-main">
+    <section class="hero-card">
+      <div class="hero-pill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        <span>{{ langService.currentLang() === 'ar' ? 'منصة الحرفيين المصريين' : 'Built for Handmade Creators' }}</span>
+      </div>
+
+      <h1 class="hero-title">
+        {{ langService.currentLang() === 'ar'
+          ? 'حوّل شغفك بالصناعة اليدوية لمتجر متكامل'
+          : 'Turn Your Handmade Craft Into a Thriving Shop' }}
+      </h1>
+
+      <p class="hero-subtitle">
+        {{ langService.currentLang() === 'ar'
+          ? 'اعرض منتجاتك، استقبل طلباتك، وتواصل مباشرة مع عملائك من مكان واحد مصمم خصيصاً ليك.'
+          : 'Showcase your creations, manage orders, and chat directly with customers from one dedicated dashboard.' }}
+      </p>
+
+      <div class="cta-group">
+        <a routerLink="/login" class="btn-primary-cta">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+          <span>{{ langService.currentLang() === 'ar' ? 'تسجيل الدخول (Sign In)' : 'Sign In' }}</span>
+        </a>
+        <a routerLink="/register" class="btn-secondary-cta">
+          <span>{{ langService.currentLang() === 'ar' ? 'إنشاء حساب حرفي جديد' : 'Create Creator Account' }}</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="benefits-section">
+      <h2 class="section-heading">
+        {{ langService.currentLang() === 'ar' ? 'هتستفاد إيه من هاندورا؟' : 'Why Sell on Handora?' }}
+      </h2>
+
+      <div class="benefits-grid">
+        <article class="benefit-card">
+          <div class="benefit-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1-5h16l1 5"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12v8h14v-8"/></svg>
+          </div>
+          <h3>{{ langService.currentLang() === 'ar' ? 'متجرك الخاص في دقائق' : 'Your Own Branded Shop' }}</h3>
+          <p>{{ langService.currentLang() === 'ar'
+            ? 'أنشئ متجرك باسمك ولوجوك واعرض منتجاتك بتفاصيلها وصورها بسهولة.'
+            : 'Launch your shop with your own logo, story, and curated product listings in minutes.' }}</p>
+        </article>
+
+        <article class="benefit-card">
+          <div class="benefit-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+          </div>
+          <h3>{{ langService.currentLang() === 'ar' ? 'متابعة الطلبات خطوة بخطوة' : 'Effortless Order Tracking' }}</h3>
+          <p>{{ langService.currentLang() === 'ar'
+            ? 'استقبل إشعارات فورية بالطلبات الجديدة وحدّث حالة التجهيز والشحن من موبايلك.'
+            : 'Receive instant order updates and manage processing and shipping right from your phone.' }}</p>
+        </article>
+
+        <article class="benefit-card">
+          <div class="benefit-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <h3>{{ langService.currentLang() === 'ar' ? 'شات مباشر مع العملاء' : 'Direct Customer Chat' }}</h3>
+          <p>{{ langService.currentLang() === 'ar'
+            ? 'اتفق مع العميل على تفاصيل القطع المخصصة أو الألوان والمقاسات في محادثة فورية.'
+            : 'Discuss custom colors, sizes, and special requests directly with buyers in real time.' }}</p>
+        </article>
+
+        <article class="benefit-card">
+          <div class="benefit-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+          </div>
+          <h3>{{ langService.currentLang() === 'ar' ? 'أرباحك وإحصائياتك واضحة' : 'Clear Earnings & Insights' }}</h3>
+          <p>{{ langService.currentLang() === 'ar'
+            ? 'تابع مبيعاتك، متابعينك، وطلبات سحب الأرباح بشفافية كاملة.'
+            : 'Track your sales, followers, and payout requests with complete clarity.' }}</p>
+        </article>
+      </div>
+    </section>
+  </main>
+</div>
