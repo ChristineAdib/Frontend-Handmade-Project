@@ -1,93 +1,218 @@
-<div class="welcome-page" [dir]="langService.currentLang() === 'ar' ? 'rtl' : 'ltr'">
-  <!-- Top Bar -->
-  <header class="welcome-header">
-    <div class="brand">
-      <span class="brand-name">HandAura</span>
-      <span class="brand-badge">{{ langService.currentLang() === 'ar' ? 'بوابة الحرفيين' : 'Creator Studio' }}</span>
-    </div>
-    <button type="button" class="lang-toggle-btn" (click)="langService.toggleLanguage()">
-      {{ langService.currentLang() === 'en' ? 'العربية' : 'EN' }}
+<div class="cw-page" #pageRoot [dir]="langService.currentLang() === 'ar' ? 'rtl' : 'ltr'">
+  <!-- ═══ FULL-SCREEN SCROLL-DRIVEN BACKGROUND VIDEO/FRAMES ═══ -->
+  <div class="cw-bg-stage" aria-hidden="true">
+    <picture class="cw-bg-frame" #frame1 [style.opacity]="1">
+      <source media="(max-width: 900px)" srcset="images/creator-story/stage-mobile-1.webp" />
+      <img src="images/creator-story/stage-1.webp" alt="" class="cw-bg-img" />
+    </picture>
+    <picture class="cw-bg-frame" #frame2 [style.opacity]="0">
+      <source media="(max-width: 900px)" srcset="images/creator-story/stage-mobile-2.webp" />
+      <img src="images/creator-story/stage-2.webp" alt="" class="cw-bg-img" />
+    </picture>
+    <picture class="cw-bg-frame" #frame3 [style.opacity]="0">
+      <source media="(max-width: 900px)" srcset="images/creator-story/stage-mobile-3.webp" />
+      <img src="images/creator-story/stage-3.webp" alt="" class="cw-bg-img" />
+    </picture>
+    <picture class="cw-bg-frame" #frame4 [style.opacity]="0">
+      <source media="(max-width: 900px)" srcset="images/creator-story/stage-mobile-4.webp" />
+      <img src="images/creator-story/stage-4.webp" alt="" class="cw-bg-img" />
+    </picture>
+    <picture class="cw-bg-frame" #frame5 [style.opacity]="0">
+      <source media="(max-width: 900px)" srcset="images/creator-story/stage-mobile-5.webp" />
+      <img src="images/creator-story/stage-5.webp" alt="" class="cw-bg-img" />
+    </picture>
+    <div class="cw-bg-scrim"></div>
+  </div>
+
+  <!-- Top Navigation -->
+  <header class="cw-header">
+    <a routerLink="/" class="cw-brand" aria-label="HandAura Creator Studio">
+      <span class="cw-brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 36 36" fill="none">
+          <circle cx="18" cy="18" r="15" stroke="#5A463B" stroke-width="1.8" stroke-dasharray="3 2.5" />
+          <circle cx="18" cy="18" r="10.5" stroke="#C17B5C" stroke-width="1.6" />
+          <path d="M11 14c4 1 10 5 14 8M14 10c3 4 5 10 8 16M10 21c5-2 11-5 16-6" stroke="#5A463B" stroke-width="1.4" stroke-linecap="round" />
+        </svg>
+      </span>
+      <span class="cw-brand-text">
+        <span class="cw-brand-name">HandAura</span>
+        <span class="cw-brand-sub">{{ langService.currentLang() === 'ar' ? 'استوديو الحرفيين' : 'Creator Studio' }}</span>
+      </span>
+    </a>
+
+    <button type="button" class="cw-lang-btn" (click)="langService.toggleLanguage()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="10" />
+        <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+      </svg>
+      <span>{{ langService.currentLang() === 'en' ? 'العربية' : 'English' }}</span>
     </button>
   </header>
 
-  <!-- Hero Section -->
-  <main class="welcome-main">
-    <section class="hero-card">
-      <div class="hero-pill">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
-        <span>{{ langService.currentLang() === 'ar' ? 'منصة الحرفيين المصريين' : 'Built for Handmade Creators' }}</span>
-      </div>
+  <!-- ═══ FOREGROUND CONTENT OVERLAY ═══ -->
+  <main class="cw-foreground">
+    <!-- 1. Hero Section -->
+    <section class="cw-hero">
+      <div class="cw-hero-card">
+        <div class="cw-pill">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+          </svg>
+          <span>{{ langService.currentLang() === 'ar' ? 'مصممة لصنّاع الهاند ميد' : 'Built for Handmade Creators' }}</span>
+        </div>
 
-      <h1 class="hero-title">
-        {{ langService.currentLang() === 'ar'
-          ? 'حوّل شغفك بالصناعة اليدوية لمتجر متكامل'
-          : 'Turn Your Handmade Craft Into a Thriving Shop' }}
-      </h1>
+        <h1 class="cw-hero-title">
+          {{ langService.currentLang() === 'ar'
+            ? 'حوّل شغفك بالصناعة اليدوية لمتجر متكامل'
+            : 'Turn Your Handmade Craft Into a Thriving Shop' }}
+        </h1>
 
-      <p class="hero-subtitle">
-        {{ langService.currentLang() === 'ar'
-          ? 'اعرض منتجاتك، استقبل طلباتك، وتواصل مباشرة مع عملائك من مكان واحد مصمم خصيصاً ليك.'
-          : 'Showcase your creations, manage orders, and chat directly with customers from one dedicated dashboard.' }}
-      </p>
+        <p class="cw-hero-desc">
+          {{ langService.currentLang() === 'ar'
+            ? 'اعرض منتجاتك، استقبل طلباتك، وتواصل مباشرة مع عملائك من مكان واحد مصمم خصيصاً ليك.'
+            : 'Showcase your creations, manage orders, and chat directly with customers from one dedicated dashboard.' }}
+        </p>
 
-      <div class="cta-group">
-        <a routerLink="/login" class="btn-primary-cta">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
-          <span>{{ langService.currentLang() === 'ar' ? 'تسجيل الدخول (Sign In)' : 'Sign In' }}</span>
-        </a>
-        <a routerLink="/register" class="btn-secondary-cta">
-          <span>{{ langService.currentLang() === 'ar' ? 'إنشاء حساب حرفي جديد' : 'Create Creator Account' }}</span>
-        </a>
+        <div class="cw-hero-actions">
+          <a routerLink="/login" class="cw-btn cw-btn-primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
+              <polyline points="10 17 15 12 10 7" />
+              <line x1="15" y1="12" x2="3" y2="12" />
+            </svg>
+            <span>{{ langService.currentLang() === 'ar' ? 'تسجيل الدخول' : 'Sign In' }}</span>
+          </a>
+
+          <a routerLink="/register" class="cw-btn cw-btn-secondary">
+            <span>{{ langService.currentLang() === 'ar' ? 'إنشاء حساب حرفي' : 'Create Creator Account' }}</span>
+          </a>
+        </div>
+
+        <div class="cw-scroll-cue" aria-hidden="true">
+          <span class="cw-scroll-dot"></span>
+          <span>{{ langService.currentLang() === 'ar' ? 'اسحب لأسفل وشوف القصة بتتكمل' : 'Scroll down to watch the craft unfold' }}</span>
+        </div>
       </div>
     </section>
 
-    <!-- Benefits Section -->
-    <section class="benefits-section">
-      <h2 class="section-heading">
-        {{ langService.currentLang() === 'ar' ? 'هتستفاد إيه من هانداورا؟' : 'Why Sell on HandAura?' }}
-      </h2>
-
-      <div class="benefits-grid">
-        <article class="benefit-card">
-          <div class="benefit-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1-5h16l1 5"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12v8h14v-8"/></svg>
-          </div>
-          <h3>{{ langService.currentLang() === 'ar' ? 'متجرك الخاص في دقائق' : 'Your Own Branded Shop' }}</h3>
-          <p>{{ langService.currentLang() === 'ar'
-            ? 'أنشئ متجرك باسمك ولوجوك واعرض منتجاتك بتفاصيلها وصورها بسهولة.'
-            : 'Launch your shop with your own logo, story, and curated product listings in minutes.' }}</p>
-        </article>
-
-        <article class="benefit-card">
-          <div class="benefit-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
-          </div>
-          <h3>{{ langService.currentLang() === 'ar' ? 'متابعة الطلبات خطوة بخطوة' : 'Effortless Order Tracking' }}</h3>
-          <p>{{ langService.currentLang() === 'ar'
-            ? 'استقبل إشعارات فورية بالطلبات الجديدة وحدّث حالة التجهيز والشحن من موبايلك.'
-            : 'Receive instant order updates and manage processing and shipping right from your phone.' }}</p>
-        </article>
-
-        <article class="benefit-card">
-          <div class="benefit-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-          </div>
-          <h3>{{ langService.currentLang() === 'ar' ? 'شات مباشر مع العملاء' : 'Direct Customer Chat' }}</h3>
-          <p>{{ langService.currentLang() === 'ar'
-            ? 'اتفق مع العميل على تفاصيل القطع المخصصة أو الألوان والمقاسات في محادثة فورية.'
-            : 'Discuss custom colors, sizes, and special requests directly with buyers in real time.' }}</p>
-        </article>
-
-        <article class="benefit-card">
-          <div class="benefit-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
-          </div>
-          <h3>{{ langService.currentLang() === 'ar' ? 'أرباحك وإحصائياتك واضحة' : 'Clear Earnings & Insights' }}</h3>
-          <p>{{ langService.currentLang() === 'ar'
-            ? 'تابع مبيعاتك، متابعينك، وطلبات سحب الأرباح بشفافية كاملة.'
-            : 'Track your sales, followers, and payout requests with complete clarity.' }}</p>
-        </article>
+    <!-- 2. Rolling Yarn Ball & 4 Benefits Over Background -->
+    <section class="cw-journey-section">
+      <div class="cw-journey-header">
+        <span class="cw-eyebrow">{{ langService.currentLang() === 'ar' ? 'ليه تبيع على هانداورا؟' : 'Why Sell on HandAura?' }}</span>
+        <h2 class="cw-section-title">
+          {{ langService.currentLang() === 'ar'
+            ? 'كل خطوة في شغلك متوصلة ببساطة'
+            : 'Everything you need to grow your craft' }}
+        </h2>
       </div>
+
+      <div class="cw-journey-track" #journeyTrack>
+        <div class="cw-yarn-lane" aria-hidden="true">
+          <div class="cw-yarn-clip" #yarnClip>
+            <svg class="cw-lane-svg" viewBox="0 0 60 1000" preserveAspectRatio="none">
+              <path d="M 30 0 C 44 160, 16 320, 30 480 C 44 640, 16 800, 30 1000"
+                    fill="none"
+                    stroke="#C97A7E"
+                    stroke-width="3.5"
+                    stroke-dasharray="8 6"
+                    stroke-linecap="round" />
+            </svg>
+          </div>
+          <div class="cw-rolling-ball" #rollingBall>
+            <svg viewBox="0 0 64 64" fill="none">
+              <circle cx="32" cy="32" r="28" fill="#C97A7E" stroke="#A85B60" stroke-width="2" />
+              <path d="M12 22 C24 26, 40 36, 52 44 M14 40 C26 30, 40 22, 52 22 M24 8 C30 22, 34 40, 38 56"
+                    stroke="#A85B60" stroke-width="2.2" stroke-linecap="round" />
+            </svg>
+          </div>
+        </div>
+
+        <div class="cw-steps-list">
+          <article class="cw-step-item" #milestone>
+            <div class="cw-step-icon">
+              <svg viewBox="0 0 48 48" fill="none" stroke="#5A463B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8 18l3-9h26l3 9" />
+                <path d="M8 18a4.5 4.5 0 0 0 8 0 4.5 4.5 0 0 0 8 0 4.5 4.5 0 0 0 8 0 4.5 4.5 0 0 0 8 0" />
+                <path d="M11 21v18h26V21" />
+                <path d="M20 39V29h8v10" stroke="#C17B5C" />
+              </svg>
+            </div>
+            <div class="cw-step-content">
+              <h3>{{ langService.currentLang() === 'ar' ? 'متجرك الخاص في دقائق' : 'Your Own Branded Shop' }}</h3>
+              <p>{{ langService.currentLang() === 'ar'
+                ? 'أنشئ متجرك باسمك ولوجوك واعرض منتجاتك بتفاصيلها وصورها بسهولة.'
+                : 'Launch your shop with your own logo, story, and curated product listings in minutes.' }}</p>
+            </div>
+          </article>
+
+          <article class="cw-step-item" #milestone>
+            <div class="cw-step-icon">
+              <svg viewBox="0 0 48 48" fill="none" stroke="#5A463B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M39 16a3 3 0 0 0-1.5-2.6l-12-6.8a3 3 0 0 0-3 0l-12 6.8A3 3 0 0 0 9 16v16a3 3 0 0 0 1.5 2.6l12 6.8a3 3 0 0 0 3 0l12-6.8A3 3 0 0 0 39 32z" />
+                <path d="M10 14.5l14 8 14-8M24 41.5V22.5" stroke="#C17B5C" />
+              </svg>
+            </div>
+            <div class="cw-step-content">
+              <h3>{{ langService.currentLang() === 'ar' ? 'متابعة الطلبات خطوة بخطوة' : 'Effortless Order Tracking' }}</h3>
+              <p>{{ langService.currentLang() === 'ar'
+                ? 'استقبل إشعارات فورية بالطلبات الجديدة وحدّث حالة التجهيز والشحن من موبايلك.'
+                : 'Receive instant order updates and manage processing and shipping right from your phone.' }}</p>
+            </div>
+          </article>
+
+          <article class="cw-step-item" #milestone>
+            <div class="cw-step-icon">
+              <svg viewBox="0 0 48 48" fill="none" stroke="#5A463B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M38 29a3 3 0 0 1-3 3H17l-8 8V14a3 3 0 0 1 3-3h23a3 3 0 0 1 3 3z" />
+                <path d="M17 20h14M17 25h9" stroke="#C97A7E" />
+              </svg>
+            </div>
+            <div class="cw-step-content">
+              <h3>{{ langService.currentLang() === 'ar' ? 'شات مباشر مع العملاء' : 'Direct Customer Chat' }}</h3>
+              <p>{{ langService.currentLang() === 'ar'
+                ? 'اتفق مع العميل على تفاصيل القطع المخصصة أو الألوان والمقاسات في محادثة فورية.'
+                : 'Discuss custom colors, sizes, and special requests directly with buyers in real time.' }}</p>
+            </div>
+          </article>
+
+          <article class="cw-step-item" #milestone>
+            <div class="cw-step-icon">
+              <svg viewBox="0 0 48 48" fill="none" stroke="#5A463B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="40 14 26 28 19 21 8 32" stroke="#7D9479" stroke-width="2.4" />
+                <polyline points="31 14 40 14 40 23" stroke="#7D9479" stroke-width="2.4" />
+                <line x1="8" y1="39" x2="40" y2="39" />
+              </svg>
+            </div>
+            <div class="cw-step-content">
+              <h3>{{ langService.currentLang() === 'ar' ? 'أرباحك وإحصائياتك واضحة' : 'Clear Earnings & Insights' }}</h3>
+              <p>{{ langService.currentLang() === 'ar'
+                ? 'تابع مبيعاتك، متابعينك، وطلبات سحب الأرباح بشفافية كاملة.'
+                : 'Track your sales, followers, and payout requests with complete clarity.' }}</p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- 3. Final Sign In CTA -->
+      <section class="cw-final-cta" #finalCta>
+        <h3>{{ langService.currentLang() === 'ar' ? 'جاهز تبدأ متجرك على هانداورا؟' : 'Ready to launch your handmade shop?' }}</h3>
+        <p>{{ langService.currentLang() === 'ar'
+          ? 'سجّل دخولك أو أنشئ حسابك الجديد وابدأ عرض أعمالك اليوم.'
+          : 'Sign in or create your Creator account and start sharing your craft today.' }}</p>
+        <div class="cw-final-actions">
+          <a routerLink="/login" class="cw-btn cw-btn-primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
+              <polyline points="10 17 15 12 10 7" />
+              <line x1="15" y1="12" x2="3" y2="12" />
+            </svg>
+            <span>{{ langService.currentLang() === 'ar' ? 'تسجيل الدخول (Sign In)' : 'Sign In' }}</span>
+          </a>
+          <a routerLink="/register" class="cw-btn cw-btn-secondary">
+            <span>{{ langService.currentLang() === 'ar' ? 'إنشاء حساب حرفي' : 'Create Creator Account' }}</span>
+          </a>
+        </div>
+      </section>
     </section>
   </main>
 </div>
