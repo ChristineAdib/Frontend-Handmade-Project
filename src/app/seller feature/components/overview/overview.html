@@ -11,7 +11,7 @@
   <!-- Error -->
   @if (error()) {
   <div class="error-state">
-    <span class="material-symbols-outlined error-icon">error_outline</span>
+    <svg class="svg-icon error-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
     <p>{{ error() }}</p>
   </div>
   }
@@ -47,7 +47,9 @@
   <!-- Stats Cards -->
   <div class="stats-grid">
     <div class="stat-card">
-      <div class="stat-icon sales-icon"><span class="material-symbols-outlined">payments</span></div>
+      <div class="stat-icon sales-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg>
+      </div>
       <div class="stat-info">
         <span class="stat-label">{{ langService.currentLang() === 'ar' ? 'إجمالي المبيعات' : 'Total Sales' }}</span>
         <span class="stat-value">{{ stats()?.totalSales ?? 0 }}</span>
@@ -55,7 +57,9 @@
     </div>
 
     <div class="stat-card">
-      <div class="stat-icon products-icon"><span class="material-symbols-outlined">inventory_2</span></div>
+      <div class="stat-icon products-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+      </div>
       <div class="stat-info">
         <span class="stat-label">{{ langService.currentLang() === 'ar' ? 'إجمالي المنتجات' : 'Total Products' }}</span>
         <span class="stat-value">{{ stats()?.productCount ?? 0 }}</span>
@@ -63,7 +67,9 @@
     </div>
 
     <div class="stat-card">
-      <div class="stat-icon active-icon"><span class="material-symbols-outlined">verified</span></div>
+      <div class="stat-icon active-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="m9 12 2 2 4-4"/></svg>
+      </div>
       <div class="stat-info">
         <span class="stat-label">{{ langService.currentLang() === 'ar' ? 'المنتجات النشطة' : 'Active Products' }}</span>
         <span class="stat-value">{{ stats()?.activeProductCount ?? 0 }}</span>
@@ -71,7 +77,9 @@
     </div>
 
     <div class="stat-card">
-      <div class="stat-icon rating-icon"><span class="material-symbols-outlined">star</span></div>
+      <div class="stat-icon rating-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      </div>
       <div class="stat-info">
         <span class="stat-label">{{ langService.translate('rating') }}</span>
         <span class="stat-value">{{ stats()?.rating | number:'1.1-1' }}</span>
@@ -82,19 +90,27 @@
   <!-- Quick Actions -->
   <div class="quick-actions-grid">
     <a routerLink="/seller/products" class="quick-action-card">
-      <span class="qa-icon"><span class="material-symbols-outlined">add_business</span></span>
+      <span class="qa-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1-5h16l1 5"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12v8h14v-8"/></svg>
+      </span>
       <span class="qa-label">{{ langService.currentLang() === 'ar' ? 'إدارة المنتجات' : 'Manage Listings' }}</span>
     </a>
     <a routerLink="/seller/orders" class="quick-action-card">
-      <span class="qa-icon"><span class="material-symbols-outlined">local_shipping</span></span>
+      <span class="qa-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>
+      </span>
       <span class="qa-label">{{ langService.currentLang() === 'ar' ? 'الطلبات الواردة' : 'Incoming Orders' }}</span>
     </a>
     <a routerLink="/seller/chat" class="quick-action-card">
-      <span class="qa-icon"><span class="material-symbols-outlined">forum</span></span>
+      <span class="qa-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      </span>
       <span class="qa-label">{{ langService.currentLang() === 'ar' ? 'محادثات العملاء' : 'Customer Chat' }}</span>
     </a>
     <a routerLink="/seller/settings" class="quick-action-card">
-      <span class="qa-icon"><span class="material-symbols-outlined">palette</span></span>
+      <span class="qa-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+      </span>
       <span class="qa-label">{{ langService.currentLang() === 'ar' ? 'تخصيص المتجر' : 'Shop Branding' }}</span>
     </a>
   </div>

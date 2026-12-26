@@ -28,7 +28,7 @@
           </div>
         } @else {
           <div class="image-placeholder" (click)="imgInput.click()">
-            <span class="upload-icon"><span class="material-symbols-outlined">person</span></span>
+            <span class="upload-icon"><svg style="width:28px;height:28px;color:#705342;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
             <span>{{ langService.currentLang() === 'ar' ? 'اضغط لرفع الصورة' : 'Click to upload photo' }}</span>
             <small>JPG, PNG — {{ langService.currentLang() === 'ar' ? 'الحد الأقصى 5 ميجابايت' : 'max 5MB' }}</small>
           </div>
@@ -72,10 +72,10 @@
       </div>
 
       @if (successMsg()) {
-        <div class="success-msg"><span class="material-symbols-outlined">check_circle</span> {{ successMsg() }}</div>
+        <div class="success-msg"><svg style="width:18px;height:18px;display:inline;vertical-align:middle;margin-inline-end:6px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> {{ successMsg() }}</div>
       }
       @if (errorMsg()) {
-        <div class="error-msg"><span class="material-symbols-outlined">error_outline</span> {{ errorMsg() }}</div>
+        <div class="error-msg"><svg style="width:18px;height:18px;display:inline;vertical-align:middle;margin-inline-end:6px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> {{ errorMsg() }}</div>
       }
 
       <div class="form-actions">

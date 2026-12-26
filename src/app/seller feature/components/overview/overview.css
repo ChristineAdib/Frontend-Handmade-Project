@@ -156,8 +156,21 @@
 .active-icon  { background: #E8F5E9; color: #2E7D32; }
 .rating-icon  { background: #FFF8E1; color: #D97706; }
 
-.stat-icon .material-symbols-outlined {
-  font-size: 24px;
+.stat-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.qa-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.svg-icon {
+  width: 24px;
+  height: 24px;
+  display: inline-block;
+  margin-bottom: 6px;
 }
 
 .quick-actions-grid {

@@ -21,13 +21,13 @@
   }
 
   @if (error()) {
-    <div class="error-state"><span class="material-symbols-outlined">error_outline</span> {{ error() }}</div>
+    <div class="error-state"><svg style="width:20px;height:20px;display:inline;vertical-align:middle;margin-inline-end:6px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> {{ error() }}</div>
   }
 
   @if (!isLoading() && !error()) {
     @if (followers().length === 0) {
       <div class="empty-state">
-        <span class="empty-icon"><span class="material-symbols-outlined">group</span></span>
+        <span class="empty-icon"><svg style="width:42px;height:42px;margin:0 auto;color:#C17B5C;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
         <h3>{{ langService.currentLang() === 'ar' ? 'لا يوجد متابعون بعد' : 'No followers yet' }}</h3>
         <p>{{ langService.currentLang() === 'ar' ? 'شارك متجرك لجذب المتابعين!' : 'Share your shop to attract followers!' }}</p>
       </div>
