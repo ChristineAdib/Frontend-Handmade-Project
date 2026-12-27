@@ -65,4 +65,13 @@ export class CategoryService {
       this.isLoading.set(false);
     }
   }
+
+  // ── POST /api/categories ───────────────────────────────────
+  async createCategory(formData: FormData): Promise<CategoryResponse> {
+    const created = await firstValueFrom(
+      this.http.post<CategoryResponse>(this.apiUrl, formData, { withCredentials: true })
+    );
+    await this.loadAll();
+    return created;
+  }
 }

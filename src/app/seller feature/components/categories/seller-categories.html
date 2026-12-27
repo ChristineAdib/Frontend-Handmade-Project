@@ -1,0 +1,142 @@
+<div class="cat-wrap" [dir]="langService.currentLang() === 'ar' ? 'rtl' : 'ltr'">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">{{ langService.currentLang() === 'ar' ? 'إدارة الفئات' : 'Categories' }}</h1>
+      <p class="page-sub">
+        {{ langService.currentLang() === 'ar'
+          ? 'أضف فئات رئيسية أو فرعية لتصنيف منتجاتك بسهولة'
+          : 'Create main categories or subcategories for your handmade products' }}
+      </p>
+    </div>
+  </div>
+
+  <div class="cat-grid">
+    <!-- Add Category Form -->
+    <section class="cat-card">
+      <h2 class="card-heading">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 5v14M5 12h14" />
+        </svg>
+        <span>{{ langService.currentLang() === 'ar' ? 'إضافة فئة جديدة' : 'Add New Category' }}</span>
+      </h2>
+
+      @if (formError()) {
+        <div class="error-banner">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <span>{{ formError() }}</span>
+        </div>
+      }
+
+      <form [formGroup]="form" (ngSubmit)="onSubmit()" class="cat-form">
+        <div class="form-group">
+          <label for="catNameEn">{{ langService.currentLang() === 'ar' ? 'الاسم بالإنجليزية' : 'Name (English)' }} *</label>
+          <input id="catNameEn" type="text" formControlName="nameEn"
+                 [placeholder]="langService.currentLang() === 'ar' ? 'مثال: Crochet' : 'e.g. Crochet'" />
+          @if (form.get('nameEn')?.touched && form.get('nameEn')?.invalid) {
+            <span class="field-err">{{ langService.currentLang() === 'ar' ? 'الاسم بالإنجليزية مطلوب' : 'English name is required' }}</span>
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="catNameAr">{{ langService.currentLang() === 'ar' ? 'الاسم بالعربية' : 'Name (Arabic)' }} *</label>
+          <input id="catNameAr" type="text" formControlName="nameAr"
+                 [placeholder]="langService.currentLang() === 'ar' ? 'مثال: كروشيه' : 'e.g. كروشيه'" />
+          @if (form.get('nameAr')?.touched && form.get('nameAr')?.invalid) {
+            <span class="field-err">{{ langService.currentLang() === 'ar' ? 'الاسم بالعربية مطلوب' : 'Arabic name is required' }}</span>
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="catParent">{{ langService.currentLang() === 'ar' ? 'الفئة الرئيسية (اختياري — للفئة الفرعية)' : 'Parent Category (Optional — for subcategory)' }}</label>
+          <select id="catParent" formControlName="parentId">
+            <option value="">{{ langService.currentLang() === 'ar' ? '— فئة رئيسية جديدة —' : '— None (Main Category) —' }}</option>
+            @for (cat of categoryService.categories(); track cat.id) {
+              <option [value]="cat.id">
+                {{ langService.currentLang() === 'ar' ? (cat.nameAr || cat.nameEn) : cat.nameEn }}
+              </option>
+            }
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>{{ langService.currentLang() === 'ar' ? 'صورة الفئة (اختياري)' : 'Category Image (Optional)' }}</label>
+          @if (imagePreview()) {
+            <div class="img-preview-box">
+              <img [src]="imagePreview()!" alt="Category preview" />
+              <button type="button" class="remove-img-btn" (click)="clearImage()">
+                {{ langService.currentLang() === 'ar' ? 'إزالة' : 'Remove' }}
+              </button>
+            </div>
+          } @else {
+            <label class="upload-box" for="catImgInput">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              <span>{{ langService.currentLang() === 'ar' ? 'اضغط لاختيار صورة' : 'Click to upload image' }}</span>
+              <input id="catImgInput" type="file" accept="image/*" (change)="onImageSelected($event)" hidden />
+            </label>
+          }
+        </div>
+
+        <button type="submit" class="submit-btn" [disabled]="isSubmitting()">
+          @if (isSubmitting()) {
+            <span class="btn-spinner"></span>
+            <span>{{ langService.currentLang() === 'ar' ? 'جاري الإضافة...' : 'Adding...' }}</span>
+          } @else {
+            <span>{{ langService.currentLang() === 'ar' ? 'إضافة الفئة' : 'Add Category' }}</span>
+          }
+        </button>
+      </form>
+    </section>
+
+    <!-- Existing Categories List -->
+    <section class="cat-card">
+      <h2 class="card-heading">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
+          <rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>
+        </svg>
+        <span>{{ langService.currentLang() === 'ar' ? 'الفئات الحالية' : 'Existing Categories' }}</span>
+      </h2>
+
+      @if (categoryService.isLoading()) {
+        <div class="loading-box">
+          <div class="spinner"></div>
+          <p>{{ langService.currentLang() === 'ar' ? 'جاري تحميل الفئات...' : 'Loading categories...' }}</p>
+        </div>
+      } @else if (categoryService.categories().length === 0) {
+        <div class="empty-box">
+          <p>{{ langService.currentLang() === 'ar' ? 'لا توجد فئات بعد.' : 'No categories yet.' }}</p>
+        </div>
+      } @else {
+        <div class="cat-list">
+          @for (cat of categoryService.categories(); track cat.id) {
+            <div class="cat-item">
+              <div class="cat-item-head">
+                @if (cat.imageUrl) {
+                  <img [src]="cat.imageUrl" [alt]="cat.nameEn" class="cat-thumb" />
+                } @else {
+                  <div class="cat-thumb-ph">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+                  </div>
+                }
+                <div class="cat-names">
+                  <strong>{{ langService.currentLang() === 'ar' ? (cat.nameAr || cat.nameEn) : cat.nameEn }}</strong>
+                  <span>{{ langService.currentLang() === 'ar' ? cat.nameEn : cat.nameAr }}</span>
+                </div>
+              </div>
+
+              @if (cat.subCategories && cat.subCategories.length > 0) {
+                <div class="subcat-chips">
+                  @for (sub of cat.subCategories; track sub.id) {
+                    <span class="subcat-chip">
+                      {{ langService.currentLang() === 'ar' ? (sub.nameAr || sub.nameEn) : sub.nameEn }}
+                    </span>
+                  }
+                </div>
+              }
+            </div>
+          }
+        </div>
+      }
+    </section>
+  </div>
+</div>

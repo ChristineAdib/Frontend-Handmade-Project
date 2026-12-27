@@ -47,6 +47,7 @@ const creatorRoutes: Routes = [
       { path: 'overview', component: Overview },
       { path: 'products', component: MyProducts },
       { path: 'products/edit/:id', component: AddProduct },
+      { path: 'categories', loadComponent: () => import('./seller feature/components/categories/seller-categories').then(c => c.SellerCategories) },
       { path: 'orders', component: Orders },
       { path: 'followers', component: Followers },
       { path: 'earnings', component: Earnings },
